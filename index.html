@@ -2370,16 +2370,7 @@
           </div>
         </div>
         <div class="program-event-block">
-          <div class="program-concert-list">
-            <button type="button" class="program-concert-list-title program-concert-title"><strong>14.00-15.30</strong> ПЕШЕХОДНАЯ ЭКСКУРСИЯ «ПО МЕСТАМ В.В. АНДРЕЕВА»</button>
-            <div class="program-concert-list-content">
-              <div class="program-time-block">
-                <p class="program-time-text">
-                <strong>Пешеходная экскурсия «По местам В.В. Андреева»</strong><br>
-                Е. Ломова (Санкт-Петербург)</p>
-              </div>
-            </div>
-          </div>
+          <p class="program-concert-list-title program-concert-title"><strong>14.00-15.30</strong> ПЕШЕХОДНАЯ ПРОГУЛКА С Е. ЛОМОВОЙ «ПЕТЕРБУРГ ВАСИЛИЯ АНДРЕЕВА»</p>
         </div>
         <div class="program-event-block">
           <h4 class="program-venue-header">САНКТ-ПЕТЕРБУРГСКИЙ ПОЛИТЕХНИЧЕСКИЙ УНИВЕРСИТЕТ ПЕТРА ВЕЛИКОГО</h4>
@@ -2443,11 +2434,6 @@
         <img loading="lazy" decoding="async" src="img/participants/gorobtsov.jpg" alt="Горобцов Михаил Анатольевич" class="participant-image" />
         <h3 class="participant-name">Горобцов Михаил Анатольевич</h3>
         <p class="participant-description">Народный артист РФ, профессор РАМ им. Гнесиных</p>
-      </div>
-      <div class="card participant-card">
-        <img loading="lazy" decoding="async" src="img/participants/absalamova.jpg" alt="Абсалямова Фарида Фаритовна" class="participant-image" />
-        <h3 class="participant-name">Абсалямова Фарида Фаритовна</h3>
-        <p class="participant-description">Лауреат международных конкурсов, преподаватель Казанского музыкального колледжа им. И. В. Аухадеева</p>
       </div>
       <div class="card participant-card">
         <img loading="lazy" decoding="async" src="img/participants/boganov.jpg" alt="Боганов Сергей Геннадьевич" class="participant-image" />
@@ -2712,20 +2698,39 @@
     sections.forEach(s => obs.observe(s));
 
     // Update active nav link
-    const navLinks = document.querySelectorAll('.nav-links a');
-    const sectionMap = Array.from(sections).reduce((acc, s) => { acc[s.id] = s; return acc; }, {});
-    const navObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        const id = entry.target.id;
-        if (!id) return;
-        const link = document.querySelector('.nav-links a[href="#' + id + '"]');
-        if (entry.isIntersecting) {
-          navLinks.forEach(l => l.classList.remove('active'));
-          if (link) link.classList.add('active');
-        }
+    // The current section is the last one whose top has passed a line
+    // a third of the way down the window (works for sections of any height).
+    const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+    const navTargets = navLinks
+      .map(link => ({ link, section: document.getElementById(link.getAttribute('href').slice(1)) }))
+      .filter(item => item.section);
+
+    function updateActiveNav() {
+      if (!navTargets.length) return;
+      const line = Math.max(120, window.innerHeight * 0.35);
+      let current = navTargets[0];
+      navTargets.forEach(item => {
+        if (item.section.getBoundingClientRect().top <= line) current = item;
       });
-    }, { threshold: 0.35 });
-    sections.forEach(s => navObserver.observe(s));
+      // At the very bottom the last section may be too short to reach the line
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (atBottom) current = navTargets[navTargets.length - 1];
+      navLinks.forEach(link => link.classList.toggle('active', link === current.link));
+    }
+
+    let navTicking = false;
+    function requestNavUpdate() {
+      if (navTicking) return;
+      navTicking = true;
+      requestAnimationFrame(() => {
+        navTicking = false;
+        updateActiveNav();
+      });
+    }
+
+    window.addEventListener('scroll', requestNavUpdate, { passive: true });
+    window.addEventListener('resize', requestNavUpdate);
+    updateActiveNav();
 
     // Program accordion functionality
     // Collapsible blocks animate to their real height (measured on click),
