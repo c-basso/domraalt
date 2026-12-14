@@ -6,7 +6,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
 
-  <title>Первый всероссийский фестиваль альтовой домры "Альтовая домра: Pro Solo"</title>
+  <title>Второй всероссийский фестиваль альтовой домры "Альтовая домра: Pro Solo"</title>
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,7 +24,7 @@
       font-family: "Roboto", sans-serif;
       line-height: 1.65;
       color: #333;
-      background: #faf8f3 url('img/bg.png') center/cover repeat;
+      background: #faf8f3 url('img/bg.webp') center/cover repeat;
       background-attachment: scroll;
       background-size: contain;
       background-position: center top;
@@ -1394,11 +1397,11 @@
     .program-day-content {
       max-height: 0;
       overflow: hidden;
-      transition: max-height 0.4s ease;
+      transition: max-height 0.35s ease;
     }
 
     .program-day-content.active {
-      max-height: 10000px;
+      max-height: none;
     }
 
     .program-event-block {
@@ -1506,12 +1509,12 @@
     .program-concert-list-content {
       max-height: 0;
       overflow: hidden;
-      transition: max-height 0.4s ease;
+      transition: max-height 0.35s ease, margin-top 0.35s ease;
       margin-top: 0;
     }
 
     .program-concert-list-content.active {
-      max-height: 5000px;
+      max-height: none;
       margin-top: 10px;
     }
 
@@ -1696,6 +1699,509 @@
         white-space: nowrap !important;
       }
     }
+
+    /* Archive */
+    .archive-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .archive-item .archive-year {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ce3022;
+      letter-spacing: 0.04em;
+      margin: 0 0 4px;
+    }
+
+    .archive-item h3 {
+      margin-bottom: 6px;
+    }
+
+    .archive-item .archive-dates {
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .archive-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      margin-top: 14px;
+    }
+
+    .archive-links a,
+    .archive-more {
+      color: #ce3022;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(206, 48, 34, 0.35);
+    }
+
+    .archive-links a:hover,
+    .archive-more:hover {
+      border-bottom-color: #ce3022;
+    }
+
+    /* ==========================================================
+       Spacing & sizing polish
+       One spacing scale (4 / 8 / 12 / 16 / 24 / 32 / 48) applied
+       consistently on top of the rules above.
+       ========================================================== */
+
+    /* Short pages: keep the footer at the bottom of the window */
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    footer {
+      margin-top: auto;
+    }
+
+    /* The fixed navigation lives inside the header: keep it above the sections */
+    header {
+      z-index: 2;
+    }
+
+    /* Logo shrinks instead of running under the menu button on narrow phones */
+    .topnav .nav-inner {
+      gap: 12px;
+    }
+
+    .logo {
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+
+    .logo img {
+      max-width: 100%;
+    }
+
+    /* --- Sections --- */
+    section {
+      width: calc(100% - 24px);
+      padding: 24px 16px;
+      margin-bottom: 16px;
+      border-radius: 12px;
+    }
+
+    section h2 {
+      margin: 0 0 20px;
+      padding-bottom: 0;
+      line-height: 1.25;
+    }
+
+    section p {
+      margin: 0 0 16px;
+      line-height: 1.7;
+    }
+
+    .section-banner {
+      margin-bottom: 24px;
+    }
+
+    /* Justified text leaves wide gaps on narrow screens */
+    #about p {
+      text-align: left;
+    }
+
+    /* --- Program --- */
+    .program-day {
+      margin-bottom: 0;
+    }
+
+    .program-day + .program-day {
+      margin-top: 40px;
+    }
+
+    .program-day-header {
+      font-size: 20px;
+      line-height: 1.3;
+      margin: 0;
+      padding-bottom: 12px;
+      gap: 16px;
+    }
+
+    .program-day-header::after {
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .program-event-block {
+      padding: 0;
+      margin: 24px 0 0;
+    }
+
+    .program-event-block + .program-event-block {
+      margin-top: 32px;
+    }
+
+    .program-venue-header {
+      font-size: 18px;
+      line-height: 1.3;
+      margin: 0 0 4px;
+    }
+
+    .program-venue-address {
+      font-size: 15px;
+      line-height: 1.5;
+      margin: 0 0 12px;
+    }
+
+    .program-concert-list {
+      margin: 0 0 8px;
+    }
+
+    .program-concert-list:last-child {
+      margin-bottom: 0;
+    }
+
+    .program-concert-list-title {
+      align-items: baseline;
+      width: calc(100% + 24px);
+      margin: 0 -12px;
+      padding: 8px 12px;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    p.program-concert-list-title {
+      border: none;
+    }
+
+    .program-concert-list-title strong {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .program-concert-list-title::after {
+      flex-shrink: 0;
+      align-self: center;
+    }
+
+    .program-time-block,
+    .program-time-block-small {
+      margin: 16px 0 0;
+    }
+
+    .program-concert-list-title + .program-time-block,
+    .program-venue-address + .program-time-block,
+    .program-concert-list-content > :first-child {
+      margin-top: 8px;
+    }
+
+    .program-concert-list + .program-time-block {
+      margin-top: 0;
+    }
+
+    .program-time-text {
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .program-concert-list-content.active {
+      margin-top: 4px;
+    }
+
+    .program-concert-list ol {
+      margin: 0;
+      padding-left: 24px;
+      line-height: 1.6;
+    }
+
+    .program-concert-list li,
+    .program-concert-list li.large-spacing {
+      margin-bottom: 14px;
+    }
+
+    .program-concert-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .performer-name {
+      font-size: 1em;
+    }
+
+    .program-ticket-link {
+      margin-top: 16px;
+    }
+
+    /* --- Cards and grids --- */
+    .grid,
+    .archive-list {
+      margin-top: 0;
+    }
+
+    section p + .archive-list {
+      margin-top: 24px;
+    }
+
+    /* Partners: equal cards, an incomplete last row is centred */
+    .grid.partners-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .partners-grid .partner-card {
+      flex: 0 1 calc((100% - 16px) / 2);
+      min-height: 112px;
+      padding: 16px;
+    }
+
+    #support-text {
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.5;
+    }
+
+    /* --- Contacts --- */
+    .contacts-container {
+      margin-top: 8px;
+    }
+
+    /* --- Footer --- */
+    footer {
+      padding: 28px 20px;
+    }
+
+    footer p {
+      margin: 0 0 6px;
+    }
+
+    footer p:last-child {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 400px) {
+      section {
+        width: calc(100% - 16px);
+        padding: 20px 14px;
+      }
+
+      section h2 {
+        margin-bottom: 16px;
+      }
+
+      .program-day-header {
+        font-size: 19px;
+      }
+
+      .program-venue-header {
+        font-size: 17px;
+      }
+    }
+
+    @media (min-width: 744px) {
+      section {
+        width: calc(100% - 40px);
+        padding: 32px 28px;
+        margin-bottom: 20px;
+      }
+
+      section h2 {
+        margin-bottom: 24px;
+      }
+
+      .section-banner {
+        margin-bottom: 32px;
+      }
+
+      #about p {
+        text-align: justify;
+      }
+
+      .program-day + .program-day {
+        margin-top: 48px;
+      }
+
+      .program-day-header {
+        font-size: 24px;
+      }
+
+      .program-venue-header {
+        font-size: 20px;
+      }
+
+      .grid.partners-grid {
+        gap: 24px;
+      }
+
+      .partners-grid .partner-card {
+        flex-basis: calc((100% - 48px) / 3);
+        min-height: 128px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      /* Navigation lines up with the section edges and never overflows */
+      .topnav .nav-inner {
+        width: calc(100% - 40px);
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      .logo {
+        height: 32px;
+      }
+
+      .nav-links {
+        gap: 4px;
+      }
+
+      .nav-links a {
+        font-size: 15px;
+        padding: 8px 10px;
+      }
+
+      section {
+        padding: 48px 40px;
+        margin-bottom: 24px;
+      }
+
+      section h2 {
+        margin-bottom: 28px;
+      }
+
+      .program-day-header {
+        font-size: 26px;
+      }
+
+      .partners-grid .partner-card {
+        flex-basis: calc((100% - 96px) / 5);
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .logo {
+        height: 40px;
+      }
+
+      .nav-links {
+        gap: 8px;
+      }
+
+      .nav-links a {
+        font-size: 16px;
+        padding: 8px 12px;
+      }
+    }
+
+    /* --- Contacts card (main page) --- */
+    .contact-card {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .contact-body {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .contact-card .contact-name {
+      font-size: 22px;
+      margin: 0;
+    }
+
+    .contact-list {
+      list-style: none;
+      margin: 20px 0 0;
+      padding: 20px 0 0;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: -8px;
+      padding: 8px;
+      border-radius: 10px;
+      color: inherit;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+
+    .contact-row:hover {
+      background: rgba(255, 140, 66, 0.1);
+    }
+
+    .contact-row-icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      background: #f5f5f5;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .contact-row-icon img,
+    .contact-row-icon svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    .contact-row-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.35;
+    }
+
+    .contact-row-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: #888;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .contact-row-value {
+      font-size: 15px;
+      font-weight: 500;
+      color: #333;
+      overflow-wrap: anywhere;
+      transition: color 0.2s ease;
+    }
+
+    .contact-row:hover .contact-row-value {
+      color: #ce3022;
+    }
+
+    @media (min-width: 744px) {
+      .contact-card {
+        flex-direction: row;
+        align-items: center;
+        gap: 40px;
+      }
+
+      .contact-card .contact-name {
+        font-size: 26px;
+      }
+
+      .contact-list {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px 24px;
+      }
+    }
   </style>
 </head>
 
@@ -1728,7 +2234,7 @@
         <nav class="nav-links" aria-label="Главная навигация">
           <a href="#about">О фестивале</a>
           <a href="#program">Программа</a>
-          <a href="#participants">Участники</a>
+          <a href="#archive">Архив</a>
           <a href="#partners">Поддержка</a>
           <a href="#contacts">Контакты</a>
         </nav>
@@ -1736,7 +2242,7 @@
     </div>
 
     <div class="hero-content" style="display: none;">
-      <h1>Первый всероссийский фестиваль альтовой домры</h1>
+      <h1>Второй всероссийский фестиваль альтовой домры</h1>
       <h2>«Альтовая домра: Pro Solo»</h2>
       <p>
         Крупное культурно-образовательное событие для исполнителей на альтовой домре,
@@ -1752,19 +2258,18 @@
     <img src="img/banner.jpeg" alt="Баннер фестиваля" class="section-banner" />
     <h2>О фестивале</h2>
     <p>
-      <span style="color: #ce3022; font-weight: 600;">Первый Всероссийский фестиваль «Альтовая домра: Pro Solo»</span> пройдет в Санкт-Петербурге с 31 января по 2 февраля 2026 года и посвящен 130-летию альтовой домры. В 1896 году мастер Семен Налимов изготовил альтовую домру вслед за малой домрой, тем самым расширив и обогатив Андреевский оркестр.
+      Дорогие и уважаемые коллеги! Приглашаю вас на <span style="color: #ce3022; font-weight: 600;">Второй Всероссийский фестиваль «Альтовая домра: Pro Solo»</span>, который пройдет 4–7 февраля 2027 года.
     </p>
     <p>
       В наше время происходит колоссальное развитие национальных инструментов. При этом альтовая домра остается на периферии, несмотря на выразительный «тембр человеческого голоса», технические возможности, не уступающие другим инструментам, а также наличие специалистов, учащихся на всех трех уровнях — ДМШ, ССУЗ, ВУЗ.
     </p>
     <p>
-      <strong>Миссией первого фестиваля</strong> видится увеличение интереса к русской музыкальной культуре, обращение внимания музыкантов, композиторов, слушателей на возможности инструмента, создание и укрепление связей между городами, формирование прочных контактов между учащимися ДМШ, студентами, преподавателями и концертирующими исполнителями и продвижение альтовой домры.
+      <strong>Миссией этого фестиваля</strong> видится увеличение интереса и обращение внимания музыкантов, композиторов, слушателей на возможности инструмента, на создание и укрепление связей между городами и культурами, создание Школы игры на альтовой домре и специальных классов в музыкальных ССУЗах и ВУЗах России.
     </p>
-    <p>
-      <strong>Целями и задачами фестиваля</strong> являются поддержка и развитие талантливой молодежи, популяризация культурных и творческих инициатив, создание профессионального сообщества и нетворкинга, а также обмен опытом между регионами Российской Федерации.
-    </p>
-    <p>
-      <strong>Долгосрочные перспективы</strong> проекта включают создание единой платформы роста для альтовой домры, которая объединит ежегодный фестиваль, конкурс исполнителей на альтовой домре, курсы повышения квалификации, лекции и мастер-классы. Важным направлением является укрепление <strong>межрегиональных связей</strong> и профессиональных отношений между музыкантами, педагогами и учащимися из разных городов России. </p><p>Фестиваль направлен на повышение <strong>узнаваемости</strong> инструмента: расширение кругозора широкой публики и увеличение интереса к альтовой домре в академической среде. Особое внимание уделяется развитию <strong>нового репертуара</strong> — привлечению современных композиторов к созданию произведений для альтовой домры, что будет способствовать дальнейшему развитию инструмента и обогащению его исполнительских возможностей.
+    <p style="text-align: left;">
+      <strong>Даты:</strong> 04.02–07.02.2027<br>
+      <strong>Формат проведения:</strong> очно, г. Санкт-Петербург<br>
+      <strong>Стоимость участия:</strong> бесплатно
     </p>
   </section>
 
@@ -1772,281 +2277,175 @@
   <section id="program">
     <h2>Программа фестиваля</h2>
 
-    <!-- Day 1 -->
     <div class="program-day">
-      <h3 class="program-day-header active">1-й день 31.01.2026 (суббота)</h3>
+      <h3 class="program-day-header active">1-й день 04.02.2027 (четверг)</h3>
       <div class="program-day-content active">
-        <div id="educational-block" class="program-event-block">
+        <div class="program-event-block">
+          <h4 class="program-venue-header">THE HAT BAR</h4>
+          <p class="program-venue-address">ул. Белинского, 9</p>
+          <p class="program-concert-list-title program-concert-title"><strong>19.30-21.00</strong> ОТКРЫТИЕ ФЕСТИВАЛЯ. АЛЬТОВАЯ ДОМРА В ДЖАЗЕ</p>
+          <div class="program-time-block">
+            <p class="program-time-text"><strong>19.30-19.40</strong><br>
+            <strong>Открытие фестиваля. Вступительное слово</strong><br>
+            Наталья Чурина, художественный руководитель фестиваля<br>
+            Михаил Горобцов, Народный артист РФ</p>
+          </div>
+          <div class="program-time-block-small">
+            <p class="program-time-text"><strong>19.40-21.00</strong><br>
+            <strong>Альтовая домра в джазе</strong><br>
+            TARASOV&amp;KIRPICHEVA (Москва)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="program-day">
+      <h3 class="program-day-header active">2-й день 05.02.2027 (пятница)</h3>
+      <div class="program-day-content active">
+        <div class="program-event-block">
           <h4 class="program-venue-header">САНКТ-ПЕТЕРБУРГСКОЕ МУЗЫКАЛЬНОЕ УЧИЛИЩЕ ИМ. МУСОРГСКОГО</h4>
           <p class="program-venue-address">ул. Моховая, 36. БОЛЬШОЙ ЗАЛ</p>
-          
-          <!-- begin of 12.00-15.00 Лекции и мастер-классы -->
+          <p class="program-concert-list-title program-concert-title"><strong>15.00-19.00</strong> ЛЕКЦИИ И МАСТЕР-КЛАССЫ</p>
+          <div class="program-time-block">
+            <p class="program-time-text"><strong>15.00-15.15</strong><br>
+            <strong>Вступительное слово</strong><br>
+            Наталья Чурина, художественный руководитель фестиваля<br>
+            Наталья Шкребко, Заслуженная артистка РФ<br>
+            Михаил Горобцов, Народный артист РФ</p>
+          </div>
+          <div class="program-time-block-small">
+            <p class="program-time-text"><strong>15.15-15.45</strong><br>
+            <strong>Альтовая домра сейчас (лекция)</strong><br>
+            Н. Чурина</p>
+          </div>
+          <div class="program-time-block-small">
+            <p class="program-time-text"><strong>15.45-16.00</strong><br>
+            <strong>Презентация сборников</strong></p>
+          </div>
+          <div class="program-time-block-small">
+            <p class="program-time-text"><strong>16.00-16.10</strong><br>
+            <strong>Перерыв</strong></p>
+          </div>
+          <div class="program-time-block-small">
+            <p class="program-time-text"><strong>16.10-17.10</strong><br>
+            <strong>Особенности звукоизвлечения на альтовой домре (мк)</strong><br>
+            Н. Шкребко (Санкт-Петербург)</p>
+          </div>
+          <div class="program-time-block-small">
+            <p class="program-time-text"><strong>17.10-17.40</strong><br>
+            <strong>Перерыв</strong></p>
+          </div>
+          <div class="program-time-block-small">
+            <p class="program-time-text"><strong>17.40-18.30</strong><br>
+            <strong>Особенности звукоизвлечения на альтовой домре (мк)</strong><br>
+            М. Горобцов (Москва)</p>
+          </div>
+          <div class="program-time-block-small">
+            <p class="program-time-text"><strong>18.30-19.00</strong><br>
+            <strong>Как стать солистом (интервью)</strong><br>
+            М. Горобцов (Москва)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="program-day">
+      <h3 class="program-day-header active">3-й день 06.02.2027 (суббота)</h3>
+      <div class="program-day-content active">
+        <div class="program-event-block">
+          <h4 class="program-venue-header">ШЕРЕМЕТЕВСКИЙ ДВОРЕЦ</h4>
+          <p class="program-venue-address">набережная реки Фонтанки, 34. ДОМОВАЯ ЦЕРКОВЬ</p>
           <div class="program-concert-list">
-            <button type="button" class="program-concert-list-title program-concert-title"><strong>12.00-15.00</strong> ЛЕКЦИИ И МАСТЕР-КЛАССЫ</button>
+            <button type="button" class="program-concert-list-title program-concert-title"><strong>12.00-13.00</strong> КОНЦЕРТ «ПУТЬ К МАСТЕРСТВУ»</button>
             <div class="program-concert-list-content">
-              <div class="program-time-block">
-                <p class="program-time-text"><strong>12.00-12.10</strong><br>
-                  <strong>Открытие фестиваля. Вступительное слово</strong><br>
-                Наталья Чурина, художественный руководитель фестиваля<br>
-                Наталья Шкребко, профессор, Заслуженная артистка РФ<br>
-                Михаил Горобцов, профессор, Народный артист РФ</p>
-              </div>
-              
-              <div class="program-time-block-small">
-                <p class="program-time-text"><strong>12.10-12.40</strong><br>
-                <strong>Постановка игрового аппарата на альтовой домре (мк)</strong><br>
-                Н. Чурина (Санкт-Петербург)</p>
-              </div>
-              
-              <div class="program-time-block-small">
-                <p class="program-time-text"><strong>12.40-13.10</strong><br>
-                <strong>Работа над произведением в классе альтового домриста (мк)</strong><br>
-                Ю. Неверова (Москва)</p>
-              </div>
-              
-              <div class="program-time-block-small">
-                <p class="program-time-text"><strong>13.10-13.30</strong><br>
-                <strong>Перерыв</strong></p>
-              </div>
-              
-              <div class="program-time-block-small">
-                <p class="program-time-text"><strong>13.30-14.00</strong><br>
-                <strong>К вопросу подготовки домриста-альтиста к конкурсу в области сольного и ансамблевого исполнительства (мк)</strong><br>
-                Ф. Абсалямова (Казань)</p>
-              </div>
-              
-              <div class="program-time-block-small">
-                <p class="program-time-text"><strong>14.00-14.30</strong><br>
-                <strong>Инновации в арсенале альтового домриста</strong><br>
-                С. Боганов (Москва)</p>
-              </div>
-              
-              <div class="program-time-block-small">
-                <p class="program-time-text"><strong>14.30-15.00</strong><br>
-                <strong>Несколько слов об искусстве исполнять музыку</strong><br>
-                М. Горобцов (Москва)</p>
-              </div>
+              <ol>
+                <li class="large-spacing"><span class="performer-name">Худякова Варвара</span> (15 лет)<br>Санкт-Петербургская детская школа искусств имени С.С. Прокофьева<br>Преподаватель <span class="performer-name">Сучкова Анастасия Александровна</span><br>А. Вивальди — Соната для скрипки и фортепиано ре минор. I и II части<br>Концертмейстер <span class="performer-name">Шуклина Елена Евгеньевна</span></li>
+                <li class="large-spacing"><span class="performer-name">Сысоева Лидия</span> (16 лет)<br>СПбМУ им. М. П. Мусоргского<br>Преподаватель <span class="performer-name">Чурина Наталья Александровна</span><br>С. Ирадье - А. Цыганков — Обработка кубинской песни «Голубка»<br>Концертмейстер <span class="performer-name">Мусаэлов Артем Рафаэльевич</span></li>
+                <li class="large-spacing"><span class="performer-name">Золотилова Надежда</span><br>Санкт-Петербургская детская музыкальная школа им. Г. Свиридова<br>Преподаватель <span class="performer-name">Потемкина Татьяна Олеговна</span><br>А. Шалов — Обработка русской народной песни «Волга-реченька глубока»<br>Концертмейстер <span class="performer-name">Жиров Иван Александрович</span></li>
+                <li class="large-spacing"><span class="performer-name">Аристова Арина</span> (16 лет)<br>Санкт-Петербургская детская музыкальная школа им. Г. Свиридова<br>Преподаватель <span class="performer-name">Белавина Ирина</span><br>Дварионас — Элегия<br>Концертмейстер <span class="performer-name">Лесков Александр Игоревич</span></li>
+                <li class="large-spacing"><span class="performer-name">Сецен Полина</span> (20 лет)<br>СПбМУ им. М. П. Мусоргского<br>Преподаватель <span class="performer-name">Чурина Наталья Александровна</span><br>Е. Подгайц — Сюита для альтовой домры и фортепиано<br>Концертмейстер <span class="performer-name">Мусаэлов Артем Рафаэльевич</span></li>
+              </ol>
             </div>
           </div>
-          <a href="https://natalya-churina.timepad.ru/event/3754769/" target="_blank" rel="noopener noreferrer" class="program-ticket-link">Зарегистрироваться</a>
-          <!-- end of 12.00-15.00 Лекции и мастер-классы -->
-
         </div>
-
-        <div id="cultural-events" class="program-event-block">
-          <h4 class="program-venue-header">ШЕРЕМЕТЕВСКИЙ ДВОРЕЦ</h4>
-          <p class="program-venue-address">набережная реки Фонтанки, 34. БЕЛЫЙ ЗАЛ</p>
-          
-          <!-- begin of 16.00-17.00 Встреча с мастерами музыкальных инструментов -->
+        <div class="program-event-block">
           <div class="program-concert-list">
-            <button type="button" class="program-concert-list-title program-concert-title"><strong>16.00-17.00</strong> ВСТРЕЧА С МАСТЕРАМИ МУЗЫКАЛЬНЫХ ИНСТРУМЕНТОВ</button>
+            <button type="button" class="program-concert-list-title program-concert-title"><strong>14.00-15.30</strong> ПЕШЕХОДНАЯ ЭКСКУРСИЯ «ПО МЕСТАМ В.В. АНДРЕЕВА»</button>
             <div class="program-concert-list-content">
               <div class="program-time-block">
                 <p class="program-time-text">
-                <strong>Встреча с мастерами музыкальных инструментов</strong><br>
-                И. Зверев, А. Байдаков, М. Харечкин, Юниор-домры (фабрика DOFF)</p>
+                <strong>Пешеходная экскурсия «По местам В.В. Андреева»</strong><br>
+                Е. Ломова (Санкт-Петербург)</p>
               </div>
             </div>
           </div>
-          <!-- end of 16.00-17.00 Встреча с мастерами музыкальных инструментов -->
-          
-          <div class="program-time-block">
-            <div class="program-concert-list">
-              <button type="button" class="program-concert-list-title program-concert-title"><strong>17.00-19.00</strong> КОНЦЕРТ «МАСТЕРА ЗВУКА»</button>
-              <div class="program-concert-list-content">
-                <ol>
-                  <li><span class="performer-name">Ломова Екатерина</span> - А. Пиоттух Монолог для альтовой домры</li>
-                  <li><span class="performer-name">Дуэт «Легкий звук»</span> - <span class="performer-name">Ломова Екатерина</span> - <span class="performer-name">Городная Любовь</span> (домра малая) — Р. Фукс - Четыре дуэта<br>Л. Гурилев Русский танец</li>
-                  <li><span class="performer-name">Неверова Мария</span><br>Концертмейстер <span class="performer-name">Лебединец Елизавета</span><br>Эрнст Блох. «Нигун» из цикла «Баал Шем»</li>
-                  <li><span class="performer-name">Князев Никита</span><br>Концертмейстер <span class="performer-name">Курганова Анна</span><br>К.М. Вебер Адажио и рондо</li>
-                  <li><span class="performer-name">Статиенко Антон</span><br>Концертмейстер <span class="performer-name">Курганова Анна</span><br>А. Петров Цыганская рапсодия</li>
-                  <li><span class="performer-name">Нота Людмила</span>, <span class="performer-name">Марышева Екатерина</span> (домра малая)<br>Концертмейстер <span class="performer-name">Сафина Лейла</span><br>Г. Свиридов. Скерцо из Трио</li>
-                  <li><span class="performer-name">Герасимов Алексей</span><br>Концертмейстер <span class="performer-name">Грошева Юлия</span><br>М. Глинка Неоконченная соната (I ч.)<br>Д. Поппер Тарантелла</li>
-                  <li><span class="performer-name">Чурина Наталья</span>, <span class="performer-name">Семион Екатерина</span> (арфа)<br>Маргарита Даглар. «Таинство» для домры и арфы</li>
-                  <li><span class="performer-name">Неверова Юлия</span><br>Концертмейстер <span class="performer-name">Сафина Лейла</span><br>А. Бородин. Соната (I часть)</li>
-                  <li><span class="performer-name">Боганов Сергей</span><br>С. Боганов Каприсы из цикла «Медитации»</li>
-                  <li><span class="performer-name">Чурина Наталья</span><br>Концертмейстер <span class="performer-name">Рулева Ольга</span><br>С. Цинцадзе "Грузинские напевы"<br>А. Танонов. «Петербургский грув» из цикла «Танончики»</li>
-                  <li><span class="performer-name">Горобцов Михаил</span><br>Концертмейстер <span class="performer-name">Грошева Юлия</span><br>А. Шалов обр. р.н.п. «Винят меня в народе»</li>
-                  <li><span class="performer-name">Все солисты</span> - И. Альбенис Астурия</li>
-                </ol>
-              </div>
+        </div>
+        <div class="program-event-block">
+          <h4 class="program-venue-header">САНКТ-ПЕТЕРБУРГСКИЙ ПОЛИТЕХНИЧЕСКИЙ УНИВЕРСИТЕТ ПЕТРА ВЕЛИКОГО</h4>
+          <p class="program-venue-address">ул. Политехническая, д. 29. Главное здание. БЕЛЫЙ ЗАЛ</p>
+          <div class="program-concert-list">
+            <button type="button" class="program-concert-list-title program-concert-title"><strong>18.00-20.00</strong> КОНЦЕРТ «АЛЬТОВАЯ ДОМРА. МАГИЯ ЗВУКА»</button>
+            <div class="program-concert-list-content">
+              <ol>
+                <li>Василий Андреев — Вальс</li>
+                <li>Андрей Петров — Цыганская рапсодия<br><span class="performer-name">Мария Неверова</span></li>
+                <li>Сергей Рахманинов — Серенада<br><span class="performer-name">Никита Князев</span></li>
+                <li>Евдокия Сандлер — Коротушки<br><span class="performer-name">Владимир Самохин</span></li>
+                <li>Вячеслав Семенов — Болгарская сюита<br>группа альтовых домр Андреевского оркестра</li>
+                <li>Сергей Боганов — Компарса<br><span class="performer-name">Сергей Боганов</span>, <span class="performer-name">Георгий Нефедов</span></li>
+              </ol>
             </div>
-            <a href="https://tickets.theatremuseum.ru/event/435DA21541E3D2CEFFBA819B54E588A2A0A8C45B" target="_blank" rel="noopener noreferrer" class="program-ticket-link">Купить билеты</a>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Day 2 -->
     <div class="program-day">
-      <h3 class="program-day-header active">2-й день 1.02.2026 (воскресенье)</h3>
-      <div class="program-day-content active">
-        <div id="competition-program" class="program-event-block">
-          <h4 class="program-venue-header">ШЕРЕМЕТЕВСКИЙ ДВОРЕЦ</h4>
-          <p class="program-venue-address">набережная реки Фонтанки, 34. ЗАЛ ДОМОВОЙ ЦЕРКВИ</p>
-          
-          <div class="program-time-block">
-            <div class="program-concert-list">
-              <button type="button" class="program-concert-list-title program-concert-title"><strong>12.00-13.30</strong> КОНЦЕРТ «ПУТЬ К МАСТЕРСТВУ»</button>
-              <div class="program-concert-list-content">
-                <ol>
-                  <li class="large-spacing"><span class="performer-name">Пьянкова София</span> (17 лет)<br>СПбМУ им. М. П. Мусоргского<br>Преподаватель <span class="performer-name">Чурина Наталья Александровна</span><br>И. С. Бах — Прелюдия из Сюиты для виолончели соло №1</li>
-                  <li class="large-spacing"><span class="performer-name">Самусева Мария</span> (15 лет)<br>Охтинский центр эстетического воспитания<br>Преподаватель <span class="performer-name">Иванова Елена Камильевна</span><br>Ф. Куперен — Пастораль, обр. Г. Кассадо<br>Концертмейстер <span class="performer-name">Калиничева Татьяна Олеговна</span></li>
-                  <li class="large-spacing"><span class="performer-name">Петренко Александра</span><br>РГПУ им. А. И. Герцена (1 курс магистратуры)<br>Преподаватель <span class="performer-name">Чувашева Анна Юрьевна</span><br>Г. Ф. Гендель — Соната №3<br>Концертмейстер <span class="performer-name">Козяр Татьяна Алексеевна</span></li>
-                  <li class="large-spacing"><span class="performer-name">Филиппова Беата</span> (14 лет)<br>Музыкальный лицей<br>Преподаватель <span class="performer-name">Саяпина Екатерина Витальевна</span><br>Д. Валентини — Престо<br>Концертмейстер <span class="performer-name">Костенко Александра</span></li>
-                  <li class="large-spacing"><span class="performer-name">Сецен Полина</span> (19 лет)<br>СПбМУ им. М. П. Мусоргского<br>Преподаватель <span class="performer-name">Чурина Наталья Александровна</span><br>Д. Поппер — Тарантелла для виолончели и фортепиано<br>Концертмейстер <span class="performer-name">Мусаэлов Артем Рафаэльевич</span></li>
-                  <li class="large-spacing"><span class="performer-name">Соловьева Василиса</span> (15 лет)<br>Кингисеппская детская школа искусств<br>Преподаватель <span class="performer-name">Алексеева Кристина Валерьевна</span><br>А. Шалов (обр.) — Русская народная песня «Не корите меня, не браните»<br>Концертмейстер <span class="performer-name">Мусаэлов Артем Рафаэльевич</span></li>
-                  <li class="large-spacing"><span class="performer-name">Худякова Варвара</span> (14 лет)<br>Санкт-Петербургская детская школа искусств имени С.С. Прокофьева<br>Преподаватель <span class="performer-name">Сучкова Анастасия Александровна</span><br>А. Рождествин — Фанданго<br>Концертмейстер <span class="performer-name">Шуклина Елена Евгеньевна</span></li>
-                  <li class="large-spacing"><span class="performer-name">Жмуд Ксения</span> (16 лет)<br>СПбМУ им. М. П. Мусоргского<br>Преподаватель <span class="performer-name">Чурина Наталья Александровна</span><br>А. Шалов — Обработка русской народной песни «Тонкая рябина»<br>Концертмейстер <span class="performer-name">Мусаэлов Артем Рафаэльевич</span></li>
-                  <li class="large-spacing"><span class="performer-name">Рогожникова Екатерина</span> (16 лет)<br>ДМШ №17 им. А. Г. Рубинштейна<br>Преподаватель <span class="performer-name">Фоминских Юлия</span><br>Я. Сибелиус — Грустный вальс<br>Г. Кассадо — Танец зелёного дьявола<br>Концертмейстер <span class="performer-name">Ковалева Елена Леонидовна</span></li>
-                  <li class="large-spacing"><span class="performer-name">Зуева Кристина</span> (15 лет)<br>Московская ДМШ им. Б. А. Чайковского<br>Преподаватель: <span class="performer-name">Дубровина Наталья Андреевна</span><br>Н. Паганини — Рондо из Сонаты №1 A-dur<br>Румынский народный танец «Жаворонок» в обработке М. Гнутова<br>Концертмейстер <span class="performer-name">Мусаэлов Артем Рафаэльевич</span></li>
-                  <li class="large-spacing"><span class="performer-name">Сысоева Лидия</span> (15 лет)<br>Преподаватель <span class="performer-name">Гуничева Ольга Ивановна</span><br>Лицей искусств «Санкт-Петербург»<br>Ф. Крейслер — Прелюдия и аллегро в стиле Пуньяни<br>Концертмейстер <span class="performer-name">Щербинина Татьяна Александровна</span></li>
-                  <li class="large-spacing"><span class="performer-name">Карпунькин Ярослав</span> (20 лет)<br>Преподаватель <span class="performer-name">Абсалямова Фарида Фаритовна</span><br>Казанский музыкальный колледж им. И.В. Аухадеева<br>П. Чайковский — Ария Ленского из оперы «Евгений Онегин»<br>Концертмейстер <span class="performer-name">Рулева Ольга Юрьевна</span></li>
-                  <li class="large-spacing"><span class="performer-name">Чурина Наталья</span>, <span class="performer-name">Рулева Ольга</span> (фортепиано)<br><strong><span style="color: #d32f2f;">Премьера</span></strong> И. Миняков — Мадригал на тему старинного романса Н. Харито «Хризантемы»</li>
-                </ol>
-              </div>
-            </div>
-            <a href="https://tickets.theatremuseum.ru/event/8209C86E8020D109B67A77E1DB0C8644CD304282" target="_blank" rel="noopener noreferrer" class="program-ticket-link">Купить билеты</a>
-          </div>
-          
-          <div class="program-time-block">
-            <!-- begin Презентация сборников title -->
-            <p class="program-concert-list-title program-concert-title"><strong>13.30-14.00</strong> ПРЕЗЕНТАЦИЯ СБОРНИКОВ ДЛЯ АЛЬТОВОЙ ДОМРЫ</p>
-            <!-- end Презентация сборников title -->
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Day 3 -->
-    <div class="program-day">
-      <h3 class="program-day-header active">3-й день 2.02.2026 (понедельник)</h3>
+      <h3 class="program-day-header active">4-й день 07.02.2027 (воскресенье)</h3>
       <div class="program-day-content active">
         <div class="program-event-block">
-          <h4 class="program-venue-header">МУЗЕЙ-УСАДЬБА Г.Р. ДЕРЖАВИНА</h4>
-          <p class="program-venue-address">Набережная реки Фонтанки, 118. ЗАЛ РУССКОЙ СЛОВЕСНОСТИ</p>
-          
+          <h4 class="program-venue-header">МОНАСТЫРЬ СВЯТОГО АНТОНИЯ ЧУДОТВОРЦА</h4>
+          <p class="program-venue-address">ул. 9-я Красноармейская, 10А</p>
           <div class="program-time-block">
-            <div class="program-concert-list">
-              <button type="button" class="program-concert-list-title program-concert-title"><strong>19.00-20.30</strong> ЗАКРЫТИЕ ФЕСТИВАЛЯ. КОНЦЕРТ «АЛЬТОВАЯ ДОМРА+»</button>
-              <div class="program-concert-list-content">
-                <ol>
-                  <li>В. Насонов Фантазия на тему русской песни «Винный мой колодезь»</li>
-                  <li>М. Карл Вальс<br><span class="performer-name">Дуэт «Легкий звук»</span> — <span class="performer-name">Любовь Городная</span> (домра малая) и <span class="performer-name">Екатерина Ломова</span></li>
-                  <li>В. Бояшов «Монолог» для альтовой домры и фортепиано<br><span class="performer-name">Морозова Александра</span><br>Камерный состав Андреевского оркестра, дирижер <span class="performer-name">В. Фонин</span></li>
-                  <li>С. Цинцадзе Лале</li>
-                  <li>С. Цинцадзе Сачидао<br>Группа альтовых домр Андреевского оркестра</li>
-                  <li><strong><span style="color: #d32f2f;">Премьера</span></strong> Е. Сандлер. Сюита для домры-альт и фортепиано «Меланхолия»<br><span class="performer-name">Самохин Владимир</span>, <span class="performer-name">Сандлер Нина</span> (фортепиано)</li>
-                  <li><strong><span style="color: #d32f2f;">Премьера в Санкт-Петербурге</span></strong> М. Броннер «Далекое-близкое»<br>солист <span class="performer-name">Горобцов Михаил</span></li>
-                  <li>Е. Дербенко Концерт для альтовой домры с оркестром №2, 2 часть c каденцией Э. Гарапшиной<br>солистка <span class="performer-name">Абсалямова Фарида</span></li>
-                  <li>А. Шалов Сыпь, Семен<br>солистка <span class="performer-name">Дубровина Наталья</span></li>
-                  <li>А. Цыганков - В. Дитель Коробейники<br>солист <span class="performer-name">Карпунькин Ярослав</span></li>
-                  <li>Н. Римский-Корсаков Пляска Скоморохов из оперы «Снегурочка»<br>солисты <span class="performer-name">Абсалямова Фарида</span>, <span class="performer-name">Карпунькин Ярослав</span> и <span class="performer-name">Владимир Самохин</span></li>
-                  <li>А. Эшпай Венгерские напевы<br>солистка <span class="performer-name">Чурина Наталья</span></li>
-                  <li>С. Боганов Мой каприс<br>солисты <span class="performer-name">Боганов Сергей</span>, <span class="performer-name">Нефедов Георгий</span> (балалайка), <span class="performer-name">Телегин Василий</span> (бас-гитара)</li>
-                  <li>А. Цыганков - С. Ирадье «Голубка»<br>солисты — <span class="performer-name">Наталья Чурина</span>, <span class="performer-name">Александра Морозова</span>, <span class="performer-name">Екатерина Ломова</span>, <span class="performer-name">Сергей Боганов</span></li>
-                </ol>
-              </div>
+            <p class="program-concert-list-title program-concert-title"><strong>16.00-17.00</strong> КОНЦЕРТ «АЛЬТОВАЯ ДОМРА VS ОРГАН»</p>
+          </div>
+        </div>
+        <div class="program-event-block">
+          <h4 class="program-venue-header">ЯАНИ КИРИК</h4>
+          <p class="program-venue-address">ул. Декабристов, 54А</p>
+          <div class="program-concert-list">
+            <p class="program-concert-list-title program-concert-title"><strong>19.00-20.30</strong> КОНЦЕРТ «АЛЬТОВАЯ ДОМРА: МУЗЫКА ПРИ СВЕЧАХ»</p>
+            <div class="program-concert-list-content active">
+              <ol>
+                <li>Валентин Бездетко — «Свет Бесконечной Зимы» для альтовой домры и фортепиано<br><span class="performer-name">Владимир Самохин</span></li>
+                <li>Филипп Гласс — Дуэты для скрипки и виолончели<br><span class="performer-name">Владимир Самохин</span>, <span class="performer-name">Константин Носырев</span></li>
+                <li>Наталья Чурина — NO DRAMA<br>альтовые домристы</li>
+                <li>Алексей Пиоттух — Соната для альтовой домры<br><span class="performer-name">Алена Молчанова-Гарчукова</span></li>
+              </ol>
             </div>
-            <a href="https://andreyev-orchestra.ru/afisha/altovaya-domra?dget=2026-02-02%2019%3A00%3A00&afisha_open_widget=1" target="_blank" rel="noopener noreferrer" class="program-ticket-link">Купить билеты</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Participants -->
-  <section id="participants">
-    <h2>Участники</h2>
-    <div class="grid participants-grid">
-      <div class="card participant-card">
-        <img src="img/participants/churina.jpg" alt="Чурина Наталья Александровна" class="participant-image" />
-        <h3 class="participant-name">Чурина Наталья Александровна</h3>
-        <p class="participant-description">Художественный руководитель фестиваля, лауреат Всероссийских и международных конкурсов, солистка Андреевского оркестра</p>
-      </div>
-      <div class="card participant-card">
-        <img src="img/participants/gorobtsov.jpg" alt="Горобцов Михаил Анатольевич" class="participant-image" />
-        <h3 class="participant-name">Горобцов Михаил Анатольевич</h3>
-        <p class="participant-description">Народный артист РФ, профессор РАМ им. Гнесиных</p>
-      </div>
-      <div class="card participant-card">
-        <img src="img/participants/absalamova.jpg" alt="Абсалямова Фарида Фаритовна" class="participant-image" />
-        <h3 class="participant-name">Абсалямова Фарида Фаритовна</h3>
-        <p class="participant-description">Лауреат международных конкурсов, преподаватель Казанского музыкального колледжа им. И. В. Аухадеева</p>
-      </div>
-      <div class="card participant-card">
-        <img src="img/participants/neverova.jpg" alt="Неверова Юлия Александровна" class="participant-image" />
-        <h3 class="participant-name">Неверова Юлия Александровна</h3>
-        <p class="participant-description">Лауреат Всероссийских и международных конкурсов, солистка и концертмейстер группы альтовых домр оркестра им. Осипова, преподаватель МГИМ им. А.Г. Шнитке</p>
-      </div>
-      <div class="card participant-card">
-        <img src="img/participants/boganov.jpg" alt="Боганов Сергей Геннадьевич" class="participant-image" />
-        <h3 class="participant-name">Боганов Сергей Геннадьевич</h3>
-        <p class="participant-description">Мультиинструменталист, композитор, аранжировщик, звукорежиссер, г. Москва</p>
-      </div>
-      <div class="card participant-card">
-        <img src="img/participants/carpunkin.jpg" alt="Ярослав Карпунькин" class="participant-image" />
-        <h3 class="participant-name">Ярослав Карпунькин</h3>
-        <p class="participant-description">Лауреат международных конкурсов</p>
-      </div>
-      <div class="card participant-card">
-        <img src="img/participants/gerasimov.jpg" alt="Герасимов Алексей" class="participant-image" />
-        <h3 class="participant-name">Герасимов Алексей</h3>
-        <p class="participant-description">Лауреат IV Всероссийского музыкального конкурса, солист оркестра им. Н.П. Осипова, преподаватель ТМУ им. М.П. Мусоргского</p>
-      </div>
-      <div class="card participant-card">
-        <img src="img/participants/morozova.jpg" alt="Александра Морозова" class="participant-image" />
-        <h3 class="participant-name">Александра Морозова</h3>
-        <p class="participant-description">Лауреат международных конкурсов, артистка ГРКО</p>
-      </div>
-      
-      <div class="card participant-card">
-        <img src="img/participants/dubrovina.jpg" alt="Дубровина Наталья" class="participant-image" />
-        <h3 class="participant-name">Дубровина Наталья</h3>
-        <p class="participant-description">Лауреат международных конкурсов, артистка АОРНИ имени Н. Н. Некрасова</p>
-      </div>
-      <div class="card participant-card">
-        <img src="img/participants/lightsound.jpg" alt="Дуэт Легкий звук" class="participant-image" />
-        <h3 class="participant-name">Дуэт "Легкий звук"</h3>
-        <p class="participant-description">Любовь Городная и Екатерина Ломова, лауреаты международных конкурсов, артисты оркестра им. В.В. Андреева</p>
-      </div>
-      <div class="card participant-card">
-        <img src="img/participants/neverova_m.jpg" alt="Мария Неверова" class="participant-image" />
-        <h3 class="participant-name">Мария Неверова</h3>
-        <p class="participant-description">Лауреат международных конкурсов, артистка Андреевского оркестра</p>
-      </div>
-      
-      <div class="card participant-card">
-        <img src="img/participants/samohin.jpg" alt="Владимир Самохин" class="participant-image" />
-        <h3 class="participant-name">Владимир Самохин</h3>
-        <p class="participant-description">Лауреат международных конкурсов, солист АОРНИ им. Н. Н. Некрасова Телерадиоцентра «Орфей»</p>
-      </div>
-      <div class="card participant-card">
-        <img src="img/participants/kniasev.jpg" alt="Никита Князев" class="participant-image" />
-        <h3 class="participant-name">Никита Князев</h3>
-        <p class="participant-description">Лауреат Всероссийских и международных конкурсов, артист Андреевского оркестра</p>
-      </div>
-      <div class="card participant-card">
-        <img src="img/participants/nota.jpg" alt="Людмила Нота" class="participant-image" />
-        <h3 class="participant-name">Людмила Нота</h3>
-        <p class="participant-description">Лауреат международного конкурса, артист АОРНИ им. Н.Н. Некрасова Телерадиоцентра «Орфей»</p>
-      </div>
-      <div class="card participant-card">
-        <img src="img/participants/statienko.jpg" alt="Антон Статиенко" class="participant-image" />
-        <h3 class="participant-name">Антон Статиенко</h3>
-        <p class="participant-description">Лауреат Всероссийских и международных конкурсов</p>
-      </div>
-      <div class="card participant-card">
-        <img src="img/participants/nefedov.jpg" alt="Георгий Нефедов" class="participant-image" />
-        <h3 class="participant-name">Георгий Нефедов</h3>
-        <p class="participant-description">Балалайка</p>
-      </div>
-      <div class="card participant-card">
-        <img src="img/participants/semion.jpg" alt="Екатерина Семион" class="participant-image" />
-        <h3 class="participant-name">Екатерина Семион</h3>
-        <p class="participant-description">Арфа. Лауреат Международных конкурсов, солистка Санкт-Петербургской филармонии им. Д.Д. Шостаковича</p>
+  <!-- Archive -->
+  <section id="archive">
+    <h2>Прошедшие фестивали</h2>
+    <div class="archive-list">
+      <div class="card archive-item">
+        <p class="archive-year">2026</p>
+        <h3>Первый всероссийский фестиваль «Альтовая домра: Pro Solo»</h3>
+        <p class="archive-dates">31 января — 2 февраля 2026, Санкт-Петербург</p>
+        <p>Фестиваль к 130-летию альтовой домры: лекции и мастер-классы, встреча с мастерами музыкальных инструментов, концерты «Мастера звука», «Путь к мастерству» и «Альтовая домра+».</p>
+        <div class="archive-links">
+          <a href="archive/2026/">Страница фестиваля</a>
+          <a href="archive/2026/#program">Программа</a>
+          <a href="archive/2026/#participants">Участники</a>
+        </div>
       </div>
     </div>
+    <p style="text-align: center; margin-top: 20px;"><a class="archive-more" href="archive/">Весь архив</a></p>
   </section>
 
   <!-- Partners -->
@@ -2054,23 +2453,23 @@
     <h2>Партнеры и поддержка</h2>
     <div class="grid partners-grid">
       <a href="https://musorgsky.ru/" target="_blank" rel="noopener noreferrer" class="card partner-card partner-card-musorgskii">
-        <img src="img/partners/musorgskii.png" alt="Санкт-Петербургское музыкальное училище имени М.П. Мусоргского" class="partner-image" />
+        <img loading="lazy" decoding="async" src="img/partners/musorgskii.png" alt="Санкт-Петербургское музыкальное училище имени М.П. Мусоргского" class="partner-image" />
       </a>
       <a href="https://theatremuseum.ru/filial/sheremetevskiy_dvorec_muzey_muzyki" target="_blank" rel="noopener noreferrer" class="card partner-card partner-card-sheremet">
-        <img src="img/partners/sheremet.png" alt="Шереметевский дворец — Музей музыки" class="partner-image" />
+        <img loading="lazy" decoding="async" src="img/partners/sheremet.png" alt="Шереметевский дворец — Музей музыки" class="partner-image" />
         <p class="partner-text">Шереметевский дворец<br>Музей музыки</p>
       </a>
       <!-- <a href="https://xn----gtbe0ahc1bsp6b.xn--p1ai/" target="_blank" rel="noopener noreferrer" class="card partner-card partner-card-scientists">
-        <img src="img/partners/scientists.svg" alt="Дом ученых им. М. Горького" class="partner-image" />
+        <img loading="lazy" decoding="async" src="img/partners/scientists.svg" alt="Дом ученых им. М. Горького" class="partner-image" />
       </a> -->
       <a href="https://andreyev-orchestra.ru/" target="_blank" rel="noopener noreferrer" class="card partner-card partner-card-andreev">
-        <img src="img/partners/andreev.svg" alt="Академический оркестр русских народных инструментов им. В.В. Андреева" class="partner-image" />
+        <img loading="lazy" decoding="async" src="img/partners/andreev.svg" alt="Академический оркестр русских народных инструментов им. В.В. Андреева" class="partner-image" />
       </a>
       <a href="https://www.metronews.ru/" target="_blank" rel="noopener noreferrer" class="card partner-card partner-card-metro">
-        <img src="img/partners/metro.svg" alt="Metro" class="partner-image" />
+        <img loading="lazy" decoding="async" src="img/partners/metro.svg" alt="Metro" class="partner-image" />
       </a>
       <a href="https://dodopizza.ru/" target="_blank" rel="noopener noreferrer" class="card partner-card partner-card-dodo">
-        <img src="img/partners/dodo.png" alt="Додо Пицца" class="partner-image" />
+        <img loading="lazy" decoding="async" src="img/partners/dodo.png" alt="Додо Пицца" class="partner-image" />
       </a>
     </div>
     <div style="text-align: center; margin-top: 24px;">
@@ -2084,38 +2483,59 @@
   <!-- Contacts -->
   <section id="contacts">
     <h2>Контакты</h2>
-    <div class="contacts-container">
-      <div class="contact-image-wrapper">
-        <img src="img/participants/churina_contacts.jpg" alt="Наталья Чурина" class="contact-image" />
-      </div>
-      <div class="contact-info">
+    <div class="contact-card">
+      <img loading="lazy" decoding="async" src="img/participants/churina_contacts.jpg" alt="Наталья Чурина" class="contact-image" />
+      <div class="contact-body">
         <div class="contact-header">
           <h3 class="contact-name">Наталья Чурина</h3>
           <span class="contact-badge">Художественный руководитель фестиваля</span>
         </div>
-        <div class="contact-links">
-          <a href="https://t.me/churinanatalia" target="_blank" rel="noopener noreferrer" class="contact-link">
-            <img src="img/tg.svg" alt="Telegram" />
-            <span>Telegram</span>
-          </a>
-          <a href="https://vk.com/natasla" target="_blank" rel="noopener noreferrer" class="contact-link">
-            <img src="img/vk.svg" alt="VK" />
-            <span>VK</span>
-          </a>
-        </div>
-        <p class="contact-email">Email: <a href="mailto:1111oper@mail.ru">1111oper@mail.ru</a></p>
-        <div class="contact-links" style="margin-top: 16px;">
-          <a href="https://vk.ru/prosolofest" target="_blank" rel="noopener noreferrer" class="contact-link">
-            <img src="img/vk.svg" alt="VK" />
-            <span>Группа фестиваля VK</span>
-          </a>
-        </div>
+        <ul class="contact-list">
+          <li>
+            <a href="mailto:1111oper@mail.ru" class="contact-row">
+              <span class="contact-row-icon">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ce3022" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg>
+              </span>
+              <span class="contact-row-text">
+                <span class="contact-row-label">Email</span>
+                <span class="contact-row-value">1111oper@mail.ru</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="https://t.me/churinanatalia" target="_blank" rel="noopener noreferrer" class="contact-row">
+              <span class="contact-row-icon"><img src="img/tg.svg" alt="" /></span>
+              <span class="contact-row-text">
+                <span class="contact-row-label">Telegram</span>
+                <span class="contact-row-value">@churinanatalia</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="https://vk.com/natasla" target="_blank" rel="noopener noreferrer" class="contact-row">
+              <span class="contact-row-icon"><img src="img/vk.svg" alt="" /></span>
+              <span class="contact-row-text">
+                <span class="contact-row-label">ВКонтакте</span>
+                <span class="contact-row-value">vk.com/natasla</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="https://vk.ru/prosolofest" target="_blank" rel="noopener noreferrer" class="contact-row">
+              <span class="contact-row-icon"><img src="img/vk.svg" alt="" /></span>
+              <span class="contact-row-text">
+                <span class="contact-row-label">Группа фестиваля</span>
+                <span class="contact-row-value">vk.ru/prosolofest</span>
+              </span>
+            </a>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
 
   <footer>
-    <p>© Первый всероссийский фестиваль альтовой домры «Альтовая домра: Pro Solo»</p>
+    <p>© Всероссийский фестиваль альтовой домры «Альтовая домра: Pro Solo»</p>
     <p>Все права защищены</p>
   </footer>
 
@@ -2223,100 +2643,42 @@
     sections.forEach(s => navObserver.observe(s));
 
     // Program accordion functionality
-    const programDayHeaders = document.querySelectorAll('.program-day-header');
-    let isAccordionAnimating = false;
-    
-    programDayHeaders.forEach(header => {
+    // Collapsible blocks animate to their real height (measured on click),
+    // so opening and closing take the same time and nothing jumps.
+    const collapseTimers = new WeakMap();
+
+    function setCollapsed(content, open) {
+      clearTimeout(collapseTimers.get(content));
+      // Start from the height the block has right now
+      content.style.maxHeight = content.offsetHeight + 'px';
+      content.classList.toggle('active', open);
+      void content.offsetHeight; // apply the start height before animating
+      content.style.maxHeight = open ? content.scrollHeight + 'px' : '0px';
+      // After the animation hand the height back to CSS,
+      // so nested blocks can grow freely
+      collapseTimers.set(content, setTimeout(() => {
+        content.style.maxHeight = '';
+      }, 400));
+    }
+
+    document.querySelectorAll('.program-day-header').forEach(header => {
       header.addEventListener('click', function(e) {
         e.preventDefault();
-        e.stopPropagation();
-        
-        if (isAccordionAnimating) return;
-        
-        const day = this.parentElement;
-        const content = day.querySelector('.program-day-content');
-        const isActive = this.classList.contains('active');
-        
-        // If closing, scroll first, then close
-        if (isActive) {
-          const offset = 96; // Height of fixed navigation
-          const headerRect = this.getBoundingClientRect();
-          const currentScrollY = window.pageYOffset || window.scrollY || document.documentElement.scrollTop;
-          const targetScrollY = headerRect.top + currentScrollY - offset;
-          
-          // Scroll to header first
-          window.scrollTo({
-            top: Math.max(0, targetScrollY),
-            behavior: 'smooth'
-          });
-          
-          // Then remove active class after scroll animation starts
-          setTimeout(() => {
-            this.classList.remove('active');
-            content.classList.remove('active');
-          }, 100);
-          return;
-        }
-        
-        isAccordionAnimating = true;
-        
-        // Open current day (don't close other days - allow multiple to be open)
-        this.classList.add('active');
-        content.classList.add('active');
-        
-        // Scroll to header after a timeout to let accordion start expanding
-        const headerElement = this;
-        setTimeout(() => {
-          requestAnimationFrame(() => {
-            const offset = 96; // Height of fixed navigation
-            const headerRect = headerElement.getBoundingClientRect();
-            const currentScrollY = window.pageYOffset || window.scrollY || document.documentElement.scrollTop;
-            const targetScrollY = headerRect.top + currentScrollY - offset;
-            
-            // Use scrollTo with smooth behavior
-            window.scrollTo({
-              top: Math.max(0, targetScrollY),
-              behavior: 'smooth'
-            });
-            
-            setTimeout(() => {
-              isAccordionAnimating = false;
-            }, 600);
-          });
-        }, 300);
+        const content = this.parentElement.querySelector('.program-day-content');
+        if (!content) return;
+        setCollapsed(content, this.classList.toggle('active'));
       });
     });
 
     // Concert program list toggle functionality
-    const concertListTitles = document.querySelectorAll('.program-concert-list-title');
-    concertListTitles.forEach(button => {
+    document.querySelectorAll('button.program-concert-list-title').forEach(button => {
       button.addEventListener('click', function(e) {
         e.preventDefault();
-        const scrollY = window.scrollY;
-        const listContainer = this.parentElement;
-        const content = listContainer.querySelector('.program-concert-list-content');
-        const isActive = this.classList.contains('active');
-        
-        // Toggle active state
-        if (isActive) {
-          // First restore scroll position, then remove active class
-          requestAnimationFrame(() => {
-            window.scrollTo(0, scrollY);
-            // Remove active class after scroll starts
-            setTimeout(() => {
-              this.classList.remove('active');
-              content.classList.remove('active');
-            }, 50);
-          });
-        } else {
-          this.classList.add('active');
-          content.classList.add('active');
-          
-          // Restore scroll position to prevent unwanted scrolling
-          requestAnimationFrame(() => {
-            window.scrollTo(0, scrollY);
-          });
-        }
+        const content = this.parentElement.querySelector('.program-concert-list-content');
+        if (!content) return;
+        const open = this.classList.toggle('active');
+        this.setAttribute('aria-expanded', open);
+        setCollapsed(content, open);
       });
     });
 
@@ -2333,8 +2695,14 @@
           if (entry.isIntersecting) {
             // Button container is visible, return button to original position
             supportBtn.classList.add('in-place');
+            supportBtnContainer.style.minHeight = '';
           } else {
-            // Button container is not visible, keep button fixed
+            // Button container is not visible, keep button fixed.
+            // Keep the container's height so the layout does not jump
+            // (a height change re-triggers this observer and makes the button flicker)
+            if (supportBtn.classList.contains('in-place')) {
+              supportBtnContainer.style.minHeight = supportBtnContainer.offsetHeight + 'px';
+            }
             supportBtn.classList.remove('in-place');
           }
         });
@@ -2343,6 +2711,11 @@
         rootMargin: '-100px 0px -100px 0px'
       });
       
+      // Reserve the in-place height up front so the container never changes size
+      supportBtn.classList.add('in-place');
+      supportBtnContainer.style.minHeight = supportBtnContainer.offsetHeight + 'px';
+      supportBtn.classList.remove('in-place');
+
       supportBtnObserver.observe(supportBtnContainer);
     }
 

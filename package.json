@@ -1,0 +1,6 @@
+{
+  "name": "domraalt",
+  "scripts": {
+    "start": "npx http-server"
+  }
+}
